@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Guia do torcedor</title>
+    <style>
+        /* Garante que o texto e o botão "Ver todos" fiquem um embaixo do outro */
+        .initial-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Define o layout de 3 colunas para os cards dos times */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px;
+        }
+
+        /* Padroniza o tamanho dos escudos nos cards */
+        .card img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain; /* Mantém a proporção da imagem sem distorcer */
+        }
+
+        /* Ajustes para telas menores (tablets e celulares) */
+        @media (max-width: 768px) {
+            .card-container {
+                grid-template-columns: repeat(2, 1fr); /* 2 colunas */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-overlay" id="welcome-overlay">
+        <div class="welcome-card" id="welcome-card">
+            <button id="close-welcome-btn" class="close-welcome-btn" title="Fechar">&times;</button>
+            <h2>Bem-vindo ao Guia do Torcedor!</h2>
+            <p>Explore os times da Série A do Brasileirão.</p>
+        </div>
+    </div>
+
+    <header>
+        <button id="botao-voltar" class="botao-voltar" title="Voltar para o início">&larr;</button>
+        <h1>Conheça os times da Série A do Brasileirão 2025</h1>
+        <div>
+            <input type="text" id="buscaInput" placeholder="Busque pelo seu time">
+            <button id="botao-busca">Buscar</button>
+
+        </div>
+    </header>
+
+    <main>
+        <section class="initial-content" id="initial-content">
+            <article class="show-all-card" id="botao-ver-todos">
+                <h2>Ver todos os times</h2>
+                <p>Clique aqui para exibir a lista completa dos 20 clubes da Série A.</p>
+            </article>
+            <div class="intro-text">
+                <h2>O que é o Brasileirão?</h2>
+                <p>O Campeonato Brasileiro é a principal competição de clubes do país. Ao longo do ano, 20 times disputam o título da Série A em uma longa maratona de jogos.</p>
+                <p>Hoje o Brasileirão é disputado no sistema de pontos corridos: cada time enfrenta todos os outros em dois turnos, jogando uma vez em casa e uma vez fora. Ao final das 38 rodadas, quem somar mais pontos é o campeão.</p>
+                <p>A vitória vale 3 pontos, o empate vale 1 ponto para cada lado e a derrota não soma pontos. Em caso de empate na pontuação, são usados critérios como número de vitórias, saldo de gols e gols marcados para definir a colocação.</p>
+                <p>O formato de pontos corridos foi adotado em 2003. Antes disso, o campeonato tinha fases de grupos e mata-mata para decidir o campeão. Desde a mudança, o Brasileirão premia a regularidade: vence quem consegue manter o melhor desempenho durante todo o campeonato.</p>
+            </div>
+        </section>
+        <section class="card-container"></section>
+
+        <section class="detalhe-clube-container" id="detalhe-clube-container">
+            <div class="detalhe-clube-card">
+                <img id="detalhe-escudo" src="" alt="Escudo do clube">
+                <h2 id="detalhe-nome"></h2>
+                <p id="detalhe-ano"></p>
+                <p id="detalhe-descricao"></p>
+                <div id="detalhe-resumo" class="detalhe-resumo-texto"></div>
+                <a id="detalhe-link" href="" target="_blank" rel="noopener noreferrer" class="detalhe-link-site">Site oficial do clube</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-location">
+            Brasil
+        </div>
+        <ul class="footer-links">
+            <li>
+                <a href="https://github.com/rafaeldamaceno47-star">github</a>
+            </li>
+            <li>
+                <a href="https://www.linkedin.com/in/rafael-damaceno-065887213/">linkedin</a>
+            </li>
+        </ul>
+    </footer>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
